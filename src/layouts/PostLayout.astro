@@ -1,0 +1,19 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={`${frontmatter.title} | P. Ademi`} description={frontmatter.description}>
+  <article class="reading-width section">
+    <p class="kicker">{frontmatter.tags?.[0] ?? 'Journal'}</p>
+    <h1>{frontmatter.title}</h1>
+    <p class="meta">Published {frontmatter.pubDate?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    <div class="tags">
+      {frontmatter.tags?.map((tag: string) => <span class="tag">{tag}</span>)}
+    </div>
+    <div class="prose" style="margin-top: 2rem;">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

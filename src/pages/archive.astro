@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Archive | P. Ademi" description="Archive of all posts.">
+  <section class="reading-width section">
+    <p class="kicker">Archive</p>
+    <h1>Everything so far</h1>
+    <div class="archive-list" style="margin-top: 2rem;">
+      {posts.map((post) => (
+        <a class="archive-item" href={`/journal/${post.slug}/`}>
+          <strong>{post.data.title}</strong>
+          <span class="muted">{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

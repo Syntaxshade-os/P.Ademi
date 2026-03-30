@@ -1,0 +1,16 @@
+---
+const { post } = Astro.props;
+---
+
+<a class="post-card" href={`/journal/${post.slug}/`}>
+  <time datetime={post.data.pubDate.toISOString()}>
+    {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+  </time>
+  <h3 style="margin-top: 0.5rem;">{post.data.title}</h3>
+  <p class="muted">{post.data.description}</p>
+  {post.data.tags?.length > 0 && (
+    <div class="tags">
+      {post.data.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+    </div>
+  )}
+</a>

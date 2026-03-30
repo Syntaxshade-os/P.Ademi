@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Journal | P. Ademi" description="Journal entries and reflections.">
+  <section class="container section">
+    <p class="kicker">Journal</p>
+    <h1>All entries</h1>
+    <p class="lead">A running archive of reflections, observations, and longer pieces.</p>
+    <div class="post-list" style="margin-top: 2rem;">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>
